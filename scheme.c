@@ -99,6 +99,11 @@ static Value *lookup(Env *env, const char *name) {
 /* --- Primitives: each takes its evaluated arguments as a list --------------- */
 
 static Value *prim_add(Value *a) { return make_number(first(a)->number + second(a)->number); }
+static Value *prim_max(Value *a) {
+    double x = first(a) -> number;
+    double y = second(a) -> number;
+    return make_number(x > y ? x : y);
+}
 static Value *prim_sub(Value *a) { return make_number(first(a)->number - second(a)->number); }
 static Value *prim_mul(Value *a) { return make_number(first(a)->number * second(a)->number); }
 static Value *prim_div(Value *a) { return make_number(first(a)->number / second(a)->number); }
@@ -114,7 +119,7 @@ static Value *prim_null(Value *a) { return make_boolean(first(a)->type == NIL); 
 static struct { const char *name; Value *(*function)(Value *); } PRIMITIVES[] = {
     {"+", prim_add}, {"-", prim_sub}, {"*", prim_mul}, {"/", prim_div},
     {"=", prim_eq},  {"<", prim_lt},  {">", prim_gt},
-    {"car", prim_car}, {"cdr", prim_cdr}, {"cons", prim_cons}, {"null?", prim_null},
+    {"car", prim_car}, {"cdr", prim_cdr}, {"cons", prim_cons}, {"null?", prim_null}, {"max", prim_max},
 };
 
 Env *global_env(void) {
