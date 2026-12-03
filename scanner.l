@@ -15,6 +15,7 @@
 [ \t\r\n]+                { /* skip whitespace, added \r due to inital errors*/ }
 "("                     { return '('; }
 ")"                     { return ')'; }
+"'"                     { return '\''; }
 #t                      { return TRUE_LITERAL; }
 #f                      { return FALSE_LITERAL; }
 -?[0-9]+(\.[0-9]+)?     { yylval.number = atof(yytext); return NUMBER_LITERAL; }

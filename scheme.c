@@ -184,6 +184,17 @@ Value *eval(Value *x, Env *env) {
         if (is_true(eval(second(x), env))) return eval(third(x), env);
         return eval(x->cdr->cdr->cdr->car, env);
     }
+    if (is_form(x, "cond")) {               /* (cond (test1 expr1) (test2 expr2) ...)*/
+        Value *clauses = x->cdr;
+        while (clauses != nil()) {
+            Value *clause = first(clauses);
+            if (is_true(eval(first(clause), env))) {
+                return eval(second(clause), env);
+            }
+            clauses = clauses->cdr;
+        }
+        die("cond:", "no clause matched");
+    }
     if (is_form(x, "define")) {             /* (define name expr) */
         define(env, second(x)->name, eval(third(x), env));
         return NULL;                        /* a define prints nothing */

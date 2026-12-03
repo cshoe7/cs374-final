@@ -34,6 +34,7 @@ datum:
     | TRUE_LITERAL          { $$ = make_boolean(1); }
     | FALSE_LITERAL         { $$ = make_boolean(0); }
     | '(' items ')'         { $$ = $2; }
+    | '\'' datum            { $$ = cons(make_symbol("quote"), cons($2, nil())); }
     ;
 
 items:
