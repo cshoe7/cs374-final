@@ -7,3 +7,6 @@
 (define map1 (lambda (f xs)
   (if (null? xs) (quote ()) (cons (f (car xs)) (map1 f (cdr xs))))))
 (map1 add3 (quote (1 2 3)))
+
+; scope
+((lambda (x x) x)1 2)
