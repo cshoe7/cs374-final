@@ -39,7 +39,7 @@ Primitives are built in functions that take exactly two arguments. They include 
 ```
 
 ## Symbols and quote  
-A symbol is a name such as x or hello. The define function takes in two parameters a symbol and an expression. The symbol is the name of the parameter and the expression is its value. To use a symbol as plain data, but quote in front of it or use the short hand ‘.
+A symbol is a name such as x or hello. The define function takes in two parameters a symbol and an expression. The symbol is the name of the parameter and the expression is its value. To use a symbol as plain data, put quote in front of it or use the short hand ‘.
 
 ```
 (define hello 2)			
