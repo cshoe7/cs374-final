@@ -15,6 +15,16 @@ Next, try running one of the sample programs with
 ```
 cat programs/basics.scm | ./scheme
 ``` 
+Expected Output
+```
+7
+9
+(a b c)
+2
+inf
+-0
+3
+```
 ### Run your First Program in 30 Seconds
 You can run your own Scheme program as well! 
 #### Step 1 Create a Scheme File
