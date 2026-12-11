@@ -47,4 +47,4 @@ Expected Output
 #t
 ```
 Congratulations! You have successfully run your first Scheme program.  
-For more detailed information about the language and interpreter implementation, see language_reference.md  
+For more detailed information about the language and interpreter implementation, see our [language reference](team_docs/language_reference.md)
