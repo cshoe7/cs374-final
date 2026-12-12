@@ -8,6 +8,6 @@ Some features that came easily were adding primitives like max, adding shorthand
 One limitation we ran into is that our scheme intepreter cannot represent strings. We chose to focus on numerical and symbolic operations and using lambda calculus. However, the implementation costs meant that strings were neglected to be implemented in our language properly.
 ## Individual Contribution Statements
 ### Alex
-I completed part 3, adding a shorthand for quote, and part 4, adding a special form cond, of the Scheme Interpreter (Builder). I created the design scorecard (Coordinator) and updated the README with instructions for installation of the Interpreter and a walkthrough of how to run your first program (Scribe).
+I completed part 3, adding a shorthand for quote, and part 4, adding a special form cond, of the Scheme Interpreter (Builder). I made the design scorecard (Coordinator) and updated the README with instructions for installation of the Interpreter and a walkthrough of how to run your first program (Scribe). I also wrote the multiply.scm sample program (Evaluator). The report was also created and partially wrote by me (Scribe).
 ### Michael
 ### Claire
