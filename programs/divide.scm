@@ -1,9 +1,9 @@
 ;;; Deriving division from the lambda calculus.
 
 ;;; 1. Booleans: a boolean chooses between two things.
-(define TRUE  (lambda (a) (lambda (b) a)))
+(define TRUE (lambda (a) (lambda (b) a)))
 (define FALSE (lambda (a) (lambda (b) b)))
-(define AND   (lambda (p) (lambda (q) ((p q) FALSE))))
+(define AND (lambda (p) (lambda (q) ((p q) FALSE))))
 (define ID (lambda (x) x))
 (define IF (lambda (c) (lambda (then) (lambda (else) (((c then) else) ID)))))
 
@@ -13,8 +13,8 @@
 
 ;;; 3. Pairs: remember two values, then pick one with a selector.
 (define PAIR (lambda (a) (lambda (b) (lambda (s) ((s a) b)))))
-(define FST  (lambda (p) (p TRUE)))
-(define SND  (lambda (p) (p FALSE)))
+(define FST (lambda (p) (p TRUE)))
+(define SND (lambda (p) (p FALSE)))
 
 ;;; 4. Predecessor: step (a, b) -> (b, b+1), starting at (0, 0).
 (define STEP (lambda (p) ((PAIR (SND p)) (SUCC (SND p)))))
@@ -25,11 +25,10 @@
 
 ;;; 6. Comparison: m <= n exactly when m - n = 0.
 (define ISZERO (lambda (n) ((n (lambda (_) FALSE)) TRUE)))
-(define LEQ    (lambda (m) (lambda (n) (ISZERO ((SUB m) n)))))
+(define LEQ (lambda (m) (lambda (n) (ISZERO ((SUB m) n)))))
 
 ;;; 7. Recursion: the Y combinator, Y = \f.(\x.f (x x)) (\x.f (x x)).
-;Written literally, eager Scheme would expand (x x) forever, so we
-;delay it in a lambda.
+;Eager Scheme would expand (x x) forever so we delay in a lambda
 (define Y
   (lambda (f)
     ((lambda (x) (f (lambda (_) (x x))))
