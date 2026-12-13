@@ -63,7 +63,7 @@
 ;Translates Church numerals to regular numbers
 (define CtoN (lambda (k) (+ k 1)))
 
-((((DIV SEVEN) TWO) CtoN) 0)    ; 3
-((((MOD SEVEN) TWO) CtoN) 0)    ; 1
-((((DIV SEVEN) THREE) CtoN) 0)  ; 2
-((((MOD SEVEN) THREE) CtoN) 0)  ; 1
+((((DIV SEVEN) TWO) CtoN) 0) ; 3
+((((MOD SEVEN) TWO) CtoN) 0) ; 1
+((((DIV SEVEN) THREE) CtoN) 0) ; 2
+((((MOD SEVEN) THREE) CtoN) 0) ; 1
