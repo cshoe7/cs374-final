@@ -3,10 +3,11 @@
 (if (quote ()) 1 2)                 ; 1  (empty list is true)
 (/ 1 0)                             ; inf (no error)
 (+ 1 2 3)                           ; 3 (extra argument is silently ignored)
+(* 2 3 7)                           ; 6
 (+ #t 1)                            ; 2  (no type checking)
 
 ; scope
-((lambda (x x) x)1 3)               ; 2
+((lambda (x x) x)1 3)               ; 3
 
 ; odd names and shapes
 (define 1+ (lambda (n) (+ n 1)))
